@@ -107,6 +107,7 @@ button{font-size:17px;padding:5px 12px}
 #addModal .row{margin-top:16px}
 #addBtn{font-size:24px;padding:8px 26px}
 #cancelAdd{font-size:24px;padding:8px 26px;margin-left:12px}
+.todayTag{background:#b3261e;color:#fff;border-radius:6px;padding:1px 8px;font-size:16px;margin-left:8px;white-space:nowrap}
 </style></head><body>
 <div id="alarmBanner"></div>
 <div id="pages">
@@ -121,7 +122,7 @@ button{font-size:17px;padding:5px 12px}
 <div class="line">昨日 🌫 霧，18-25°C，濕度平均 79%（64-89%）</div>
 <div class="advice">穿衣建議：短袖或薄長袖，早晚溫差大，帶件外套</div>
 <div class="advice">雨具：可不帶傘 <button class="fontBtn" id="adviceDown">A-</button><button class="fontBtn" id="adviceUp">A+</button></div>
-<div id="status">資料時間 2026-12-31 13:34</div></div>
+<div id="status">資料時間 2026-12-31 13:43</div></div>
 <div class="box"><h2>未來一週</h2><table><tr><td>12-31</td><td><span class="wx">🌫</span> 霧</td><td>17-26°C</td><td>0%</td></tr><tr><td>01-01</td><td><span class="wx">☁</span> 陰</td><td>16-24°C</td><td>0%</td></tr><tr><td>01-02</td><td><span class="wx">☁</span> 陰</td><td>16-21°C</td><td>2%</td></tr><tr><td>01-03</td><td><span class="wx">☁</span> 陰</td><td>13-22°C</td><td>0%</td></tr><tr><td>01-04</td><td><span class="wx">☀</span> 晴</td><td>14-25°C</td><td>6%</td></tr><tr><td>01-05</td><td><span class="wx">🌦</span> 毛毛雨</td><td>17-25°C</td><td>21%</td></tr><tr><td>01-06</td><td><span class="wx">🌦</span> 毛毛雨</td><td>13-21°C</td><td>21%</td></tr></table></div>
 </div>
 <div class="colR">
@@ -204,9 +205,13 @@ out.push({item:it,idx:i,rank:rank,due:it.when||"9999-99-99 99:99"});}
 out.sort(function(x,y){if(x.rank!==y.rank)return x.rank-y.rank;
 if(x.due!==y.due)return x.due<y.due?-1:1;return x.idx-y.idx;});
 return out;}
+function whenTag(a){if(!a.when)return "";var t=todayStr();var due=a.when.substring(0,10);
+if(!a.done&&due===t)return ' <span class="todayTag">今日 '+a.when.substring(11)+' 結束</span>';
+if(!a.done&&due<t)return ' <span class="todayTag">逾期 '+a.when+'</span>';
+return ' <span class="when">⏰ '+a.when+'</span>';}
 function todoHtml(list){var h="";var i;
 for(i=0;i<list.length;i++){var a=list[i].item;var idx=list[i].idx;
-h+='<div class="todo" data-detail="'+idx+'"><input type="checkbox" data-i="'+idx+'"'+(a.done?" checked":"")+'> '+(a.done?"<s>":"")+esc(a.text)+(a.done?"</s>":"")+(a.when?' <span class="when">⏰ '+a.when+'</span>':"")+'<a href="#" class="del" data-del="'+idx+'">刪除</a></div>';}
+h+='<div class="todo" data-detail="'+idx+'"><input type="checkbox" data-i="'+idx+'"'+(a.done?" checked":"")+'> '+(a.done?"<s>":"")+esc(a.text)+(a.done?"</s>":"")+whenTag(a)+'<a href="#" class="del" data-del="'+idx+'">刪除</a></div>';}
 return h||'<div class="line">尚無待辦</div>';}
 function bindTodos(id){var el=document.getElementById(id);var i;
 var boxes=el.getElementsByTagName("input");
@@ -218,13 +223,13 @@ for(i=0;i<rows.length;i++){if(rows[i].getAttribute("data-detail")!==null){rows[i
 function renderTodos(){var list=sortedTodos();var t=todayStr();var todayCount=0;var i;
 for(i=0;i<list.length;i++){if(!list[i].item.done&&list[i].item.when&&list[i].item.when.substring(0,10)<=t)todayCount++;}
 var portrait=window.innerHeight>window.innerWidth;
-var capacity=portrait?5:6;
+var capacity=portrait?5:4;
 var showMain=Math.min(list.length,Math.max(todayCount,capacity));
 if(showMain>8)showMain=8;
 document.getElementById("todos").innerHTML=todoHtml(list.slice(0,showMain));
 document.getElementById("todosBig").innerHTML=todoHtml(list);
 bindTodos("todos");bindTodos("todosBig");
-var newsShow=(portrait?4:8)-Math.max(0,showMain-(portrait?4:5));if(newsShow<1)newsShow=1;
+var newsShow=(portrait?4:8)-Math.max(0,showMain-(portrait?5:4));if(newsShow<1)newsShow=1;
 var lis=document.getElementById("newsList").getElementsByTagName("li");
 for(i=0;i<lis.length;i++){lis[i].style.display=i<newsShow?"":"none";}}
 var detailIdx=-1;
