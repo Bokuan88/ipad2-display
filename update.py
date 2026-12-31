@@ -35,6 +35,38 @@ def symbol(c):
     return SYMBOLS.get(c, "☁")
 
 
+def big_icon(c):
+    sun = ('<circle cx="48" cy="48" r="20" fill="#ffd75e"/>'
+           '<g stroke="#ffd75e" stroke-width="7" stroke-linecap="round">'
+           '<line x1="48" y1="4" x2="48" y2="18"/><line x1="48" y1="78" x2="48" y2="92"/>'
+           '<line x1="4" y1="48" x2="18" y2="48"/><line x1="78" y1="48" x2="92" y2="48"/>'
+           '<line x1="17" y1="17" x2="27" y2="27"/><line x1="69" y1="69" x2="79" y2="79"/>'
+           '<line x1="79" y1="17" x2="69" y2="27"/><line x1="27" y1="69" x2="17" y2="79"/></g>')
+    cloud = ('<path d="M28 72 a18 18 0 1 1 4-35 a24 24 0 0 1 44 6 a16 16 0 1 1 -2 29 z" fill="#cfd8de"/>')
+    rain = cloud + ('<g stroke="#5db9ff" stroke-width="7" stroke-linecap="round">'
+                    '<line x1="34" y1="80" x2="30" y2="92"/><line x1="52" y1="80" x2="48" y2="92"/>'
+                    '<line x1="70" y1="80" x2="66" y2="92"/></g>')
+    thunder = cloud + '<polygon points="52,66 38,90 50,90 44,98 66,76 54,76 62,66" fill="#ffd75e"/>'
+    fog = ('<g stroke="#aebfca" stroke-width="8" stroke-linecap="round">'
+           '<line x1="16" y1="34" x2="80" y2="34"/><line x1="24" y1="52" x2="88" y2="52"/>'
+           '<line x1="16" y1="70" x2="80" y2="70"/></g>')
+    part = ('<circle cx="34" cy="34" r="16" fill="#ffd75e"/>'
+            '<path d="M34 84 a16 16 0 1 1 3-31 a22 22 0 0 1 40 5 a15 15 0 1 1 -2 26 z" fill="#cfd8de"/>')
+    if c == 0:
+        body = sun
+    elif c in (1, 2):
+        body = part
+    elif c in (45, 48):
+        body = fog
+    elif c in (95, 96, 99):
+        body = thunder
+    elif c in (51, 53, 55, 61, 63, 65, 80, 81, 82):
+        body = rain
+    else:
+        body = cloud
+    return '<svg width="96" height="96" viewBox="0 0 96 96">%s</svg>' % body
+
+
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "ipad2-display/1.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -92,7 +124,7 @@ def main():
 
     page = open("index.html", encoding="utf-8").read()
     page = re.sub(r'<span id="wxSymbol">.*?</span>',
-                  '<span id="wxSymbol">%s</span>' % symbol(cur["weather_code"]),
+                  '<span id="wxSymbol">%s</span>' % big_icon(cur["weather_code"]),
                   page, flags=re.S)
     page = re.sub(r'<span id="temp">.*?</span>',
                   '<span id="temp">%s°C</span>' % round(cur["temperature_2m"], 1),

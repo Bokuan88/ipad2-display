@@ -21,7 +21,7 @@ header{height:62px}
 .box{background:#1a2129;border-radius:12px;padding:12px 16px;margin-bottom:12px;overflow:hidden}
 h2{font-size:23px;margin:0 0 8px 0;color:#8fd0ff}
 .big{font-size:92px;font-weight:bold;line-height:104px;white-space:nowrap}
-#wxSymbol{color:#ffd75e;margin-right:12px}
+#wxSymbol{display:inline-block;width:96px;height:96px;margin-right:14px;vertical-align:top}
 .line{font-size:21px;line-height:1.45;white-space:nowrap}
 .advice{font-size:23px;line-height:1.45}
 .fontBtn{font-size:17px;padding:3px 12px;margin-left:8px;vertical-align:middle}
@@ -52,13 +52,13 @@ button{font-size:19px;padding:7px 14px}
 <header><div id="clock">--:--</div><div id="date"></div><div class="hint">← 左滑看新聞・待辦放大</div></header>
 <div class="colL">
 <div class="box"><h2>高雄天氣</h2>
-<div class="big"><span id="wxSymbol">☀</span><span id="temp">25.2°C</span></div>
+<div class="big"><span id="wxSymbol"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="20" fill="#ffd75e"/><g stroke="#ffd75e" stroke-width="7" stroke-linecap="round"><line x1="48" y1="4" x2="48" y2="18"/><line x1="48" y1="78" x2="48" y2="92"/><line x1="4" y1="48" x2="18" y2="48"/><line x1="78" y1="48" x2="92" y2="48"/><line x1="17" y1="17" x2="27" y2="27"/><line x1="69" y1="69" x2="79" y2="79"/><line x1="79" y1="17" x2="69" y2="27"/><line x1="27" y1="69" x2="17" y2="79"/></g></svg></span><span id="temp">25.2°C</span></div>
 <div class="line" id="cond">晴，體感 24.4°C，濕度 47%</div>
 <div class="line">今日 17-26°C，降雨機率 0%，預估雨量 0 mm</div>
 <div class="line">昨日 🌫 霧，18-25°C，濕度平均 79%（64-89%）</div>
 <div class="advice">穿衣建議：短袖或薄長袖，早晚溫差大，帶件外套</div>
 <div class="advice">雨具：可不帶傘 <button class="fontBtn" id="adviceDown">A-</button><button class="fontBtn" id="adviceUp">A+</button></div>
-<div id="status">資料時間 2026-12-31 10:54</div></div>
+<div id="status">資料時間 2026-12-31 10:59</div></div>
 <div class="box"><h2>未來一週</h2><table><tr><td>12-31</td><td><span class="wx">🌫</span> 霧</td><td>17-26°C</td><td>0%</td></tr><tr><td>01-01</td><td><span class="wx">☁</span> 陰</td><td>16-24°C</td><td>0%</td></tr><tr><td>01-02</td><td><span class="wx">☁</span> 陰</td><td>16-21°C</td><td>4%</td></tr><tr><td>01-03</td><td><span class="wx">☁</span> 陰</td><td>13-22°C</td><td>0%</td></tr><tr><td>01-04</td><td><span class="wx">☀</span> 晴</td><td>14-25°C</td><td>4%</td></tr><tr><td>01-05</td><td><span class="wx">🌦</span> 毛毛雨</td><td>17-25°C</td><td>22%</td></tr><tr><td>01-06</td><td><span class="wx">🌦</span> 毛毛雨</td><td>13-21°C</td><td>20%</td></tr></table></div>
 </div>
 <div class="colR">
@@ -147,12 +147,23 @@ b.innerHTML="⏰ 提醒："+esc(a[i].text)+"（"+a[i].when+"）";beep();
 (function(txt){setTimeout(function(){alert("提醒："+txt);},100);})(a[i].text);}}}
 if(changed)saveTodos(a);}
 setInterval(checkAlarms,20000);checkAlarms();
+function bigIcon(c){
+var sun='<circle cx="48" cy="48" r="20" fill="#ffd75e"/><g stroke="#ffd75e" stroke-width="7" stroke-linecap="round"><line x1="48" y1="4" x2="48" y2="18"/><line x1="48" y1="78" x2="48" y2="92"/><line x1="4" y1="48" x2="18" y2="48"/><line x1="78" y1="48" x2="92" y2="48"/><line x1="17" y1="17" x2="27" y2="27"/><line x1="69" y1="69" x2="79" y2="79"/><line x1="79" y1="17" x2="69" y2="27"/><line x1="27" y1="69" x2="17" y2="79"/></g>';
+var cloud='<path d="M28 72 a18 18 0 1 1 4-35 a24 24 0 0 1 44 6 a16 16 0 1 1 -2 29 z" fill="#cfd8de"/>';
+var rain=cloud+'<g stroke="#5db9ff" stroke-width="7" stroke-linecap="round"><line x1="34" y1="80" x2="30" y2="92"/><line x1="52" y1="80" x2="48" y2="92"/><line x1="70" y1="80" x2="66" y2="92"/></g>';
+var thunder=cloud+'<polygon points="52,66 38,90 50,90 44,98 66,76 54,76 62,66" fill="#ffd75e"/>';
+var fog='<g stroke="#aebfca" stroke-width="8" stroke-linecap="round"><line x1="16" y1="34" x2="80" y2="34"/><line x1="24" y1="52" x2="88" y2="52"/><line x1="16" y1="70" x2="80" y2="70"/></g>';
+var part='<circle cx="34" cy="34" r="16" fill="#ffd75e"/><path d="M34 84 a16 16 0 1 1 3-31 a22 22 0 0 1 40 5 a15 15 0 1 1 -2 26 z" fill="#cfd8de"/>';
+var body=cloud;
+if(c===0)body=sun;else if(c===1||c===2)body=part;else if(c===45||c===48)body=fog;
+else if(c===95||c===96||c===99)body=thunder;
+else if(c===51||c===53||c===55||c===61||c===63||c===65||c===80||c===81||c===82)body=rain;
+return '<svg width="96" height="96" viewBox="0 0 96 96">'+body+'</svg>';}
 function refreshWeather(){var x=new XMLHttpRequest();
 x.open("GET","https://api.open-meteo.com/v1/forecast?latitude=22.62&longitude=120.31&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code&timezone=Asia%2FTaipei",true);
 x.onreadystatechange=function(){if(x.readyState===4){if(x.status===200){try{var j=JSON.parse(x.responseText);
 document.getElementById("temp").innerHTML=Math.round(j.current.temperature_2m*10)/10+"°C";
-var sym={0:"☀",1:"🌤",2:"⛅",3:"☁",45:"🌫",48:"🌫",51:"🌦",53:"🌦",55:"🌦",61:"🌧",63:"🌧",65:"🌧",80:"🌦",81:"🌧",82:"🌧",95:"⛈",96:"⛈",99:"⛈"};
-document.getElementById("wxSymbol").innerHTML=sym[j.current.weather_code]||"☁";
+document.getElementById("wxSymbol").innerHTML=bigIcon(j.current.weather_code);
 document.getElementById("status").innerHTML="天氣已更新 "+j.current.time.replace("T"," ");
 }catch(e){}}else{document.getElementById("status").innerHTML="天氣更新失敗，顯示上次資料";}}};
 x.send();}
