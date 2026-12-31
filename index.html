@@ -116,12 +116,12 @@ button{font-size:17px;padding:5px 12px}
 <div class="colL">
 <div class="box"><h2>高雄天氣</h2>
 <div class="big"><span id="wxSymbol"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="20" fill="#ffd75e"/><g stroke="#ffd75e" stroke-width="7" stroke-linecap="round"><line x1="48" y1="4" x2="48" y2="18"/><line x1="48" y1="78" x2="48" y2="92"/><line x1="4" y1="48" x2="18" y2="48"/><line x1="78" y1="48" x2="92" y2="48"/><line x1="17" y1="17" x2="27" y2="27"/><line x1="69" y1="69" x2="79" y2="79"/><line x1="79" y1="17" x2="69" y2="27"/><line x1="27" y1="69" x2="17" y2="79"/></g></svg></span><span id="temp">26.2°C</span></div>
-<div class="line" id="cond">晴，體感 25.5°C，濕度 48%</div>
+<div class="line" id="cond">晴，體感 25.4°C，濕度 49%</div>
 <div class="line">今日 17-26°C，降雨機率 0%，預估雨量 0 mm</div>
 <div class="line">昨日 🌫 霧，18-25°C，濕度平均 79%（64-89%）</div>
 <div class="advice">穿衣建議：短袖或薄長袖，早晚溫差大，帶件外套</div>
 <div class="advice">雨具：可不帶傘 <button class="fontBtn" id="adviceDown">A-</button><button class="fontBtn" id="adviceUp">A+</button></div>
-<div id="status">資料時間 2026-12-31 13:28</div></div>
+<div id="status">資料時間 2026-12-31 13:34</div></div>
 <div class="box"><h2>未來一週</h2><table><tr><td>12-31</td><td><span class="wx">🌫</span> 霧</td><td>17-26°C</td><td>0%</td></tr><tr><td>01-01</td><td><span class="wx">☁</span> 陰</td><td>16-24°C</td><td>0%</td></tr><tr><td>01-02</td><td><span class="wx">☁</span> 陰</td><td>16-21°C</td><td>2%</td></tr><tr><td>01-03</td><td><span class="wx">☁</span> 陰</td><td>13-22°C</td><td>0%</td></tr><tr><td>01-04</td><td><span class="wx">☀</span> 晴</td><td>14-25°C</td><td>6%</td></tr><tr><td>01-05</td><td><span class="wx">🌦</span> 毛毛雨</td><td>17-25°C</td><td>21%</td></tr><tr><td>01-06</td><td><span class="wx">🌦</span> 毛毛雨</td><td>13-21°C</td><td>21%</td></tr></table></div>
 </div>
 <div class="colR">
@@ -218,7 +218,9 @@ for(i=0;i<rows.length;i++){if(rows[i].getAttribute("data-detail")!==null){rows[i
 function renderTodos(){var list=sortedTodos();var t=todayStr();var todayCount=0;var i;
 for(i=0;i<list.length;i++){if(!list[i].item.done&&list[i].item.when&&list[i].item.when.substring(0,10)<=t)todayCount++;}
 var portrait=window.innerHeight>window.innerWidth;
-var showMain=todayCount>0?Math.min(todayCount,portrait?6:8):Math.min(2,list.length);
+var capacity=portrait?5:6;
+var showMain=Math.min(list.length,Math.max(todayCount,capacity));
+if(showMain>8)showMain=8;
 document.getElementById("todos").innerHTML=todoHtml(list.slice(0,showMain));
 document.getElementById("todosBig").innerHTML=todoHtml(list);
 bindTodos("todos");bindTodos("todosBig");
