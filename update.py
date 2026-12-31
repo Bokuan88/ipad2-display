@@ -22,8 +22,17 @@ CODES = {0: "晴", 1: "大致晴朗", 2: "多雲", 3: "陰", 45: "霧", 48: "霧
          96: "雷雨", 99: "雷雨"}
 
 
+SYMBOLS = {0: "☀", 1: "🌤", 2: "⛅", 3: "☁", 45: "🌫", 48: "🌫",
+           51: "🌦", 53: "🌦", 55: "🌦", 61: "🌧", 63: "🌧", 65: "🌧",
+           80: "🌦", 81: "🌧", 82: "🌧", 95: "⛈", 96: "⛈", 99: "⛈"}
+
+
 def code(c):
     return CODES.get(c, "天氣代碼" + str(c))
+
+
+def symbol(c):
+    return SYMBOLS.get(c, "☁")
 
 
 def fetch(url):
@@ -39,13 +48,15 @@ def main():
     for it in root.iter("item"):
         t = (it.findtext("title") or "").strip()
         d = (it.findtext("pubDate") or "").strip()
+        link = (it.findtext("link") or "").strip()
         if t:
-            items.append((t, d))
+            items.append((t, d, link))
         if len(items) >= 8:
             break
     news = "".join(
-        '<li>%s <span class="nt">%s</span></li>' % (html.escape(t), html.escape(d[5:22]))
-        for t, d in items
+        '<li><a href="%s">%s</a> <span class="nt">%s</span></li>' % (
+            html.escape(link, quote=True), html.escape(t), html.escape(d[5:22]))
+        for t, d, link in items
     )
     cur, daily = w["current"], w["daily"]
     hum = w["hourly"]["relative_humidity_2m"][:24]
@@ -53,8 +64,8 @@ def main():
     rows = ""
     for i in range(1, 8):
         pop = daily["precipitation_probability_max"][i]
-        rows += "<tr><td>%s</td><td>%s</td><td>%s-%s°C</td><td>%s%%</td></tr>" % (
-            daily["time"][i][5:], code(daily["weather_code"][i]),
+        rows += "<tr><td>%s</td><td><span class=\"wx\">%s</span> %s</td><td>%s-%s°C</td><td>%s%%</td></tr>" % (
+            daily["time"][i][5:], symbol(daily["weather_code"][i]), code(daily["weather_code"][i]),
             round(daily["temperature_2m_min"][i]), round(daily["temperature_2m_max"][i]),
             pop if pop is not None else "-")
     tmax, tmin = daily["temperature_2m_max"][1], daily["temperature_2m_min"][1]
@@ -80,8 +91,11 @@ def main():
         datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
 
     page = open("index.html", encoding="utf-8").read()
-    page = re.sub(r'<div class="big" id="temp">.*?</div>',
-                  '<div class="big" id="temp">%s°C</div>' % round(cur["temperature_2m"], 1),
+    page = re.sub(r'<span id="wxSymbol">.*?</span>',
+                  '<span id="wxSymbol">%s</span>' % symbol(cur["weather_code"]),
+                  page, flags=re.S)
+    page = re.sub(r'<span id="temp">.*?</span>',
+                  '<span id="temp">%s°C</span>' % round(cur["temperature_2m"], 1),
                   page, flags=re.S)
     page = re.sub(r'<div class="line" id="cond">.*?</div>',
                   '<div class="line" id="cond">%s，體感 %s°C，濕度 %s%%</div>' % (
@@ -91,8 +105,8 @@ def main():
                   '<div class="line">今日 %s-%s°C，降雨機率 %s%%，預估雨量 %s mm</div>' % (
                       round(tmin), round(tmax), pop, psum), page, flags=re.S)
     page = re.sub(r'<div class="line">昨日 .*?</div>',
-                  '<div class="line">昨日 %s，%s-%s°C，濕度平均 %s%%（%s-%s%%）</div>' % (
-                      code(daily["weather_code"][0]),
+                  '<div class="line">昨日 %s %s，%s-%s°C，濕度平均 %s%%（%s-%s%%）</div>' % (
+                      symbol(daily["weather_code"][0]), code(daily["weather_code"][0]),
                       round(daily["temperature_2m_min"][0]),
                       round(daily["temperature_2m_max"][0]), yavg, min(hum), max(hum)),
                   page, flags=re.S)
@@ -103,7 +117,7 @@ def main():
     page = re.sub(r'<div id="status">.*?</div>',
                   '<div id="status">資料時間 %s</div>' % now, page, flags=re.S)
     page = re.sub(r'<table>.*?</table>', '<table>%s</table>' % rows, page, flags=re.S)
-    page = re.sub(r'<ul>.*?</ul>', '<ul>%s</ul>' % news, page, flags=re.S)
+    page = re.sub(r'<ul id="newsList">.*?</ul>', '<ul id="newsList">%s</ul>' % news, page, flags=re.S)
     open("index.html", "w", encoding="utf-8").write(page)
     print("updated", now, "news", len(items))
 

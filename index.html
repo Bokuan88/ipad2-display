@@ -23,23 +23,32 @@ button{font-size:20px;padding:8px 14px}
 .del{color:#ff9a9a;margin-left:10px}
 .clear{clear:both}
 #status{color:#93a5b1;font-size:16px}
+#wxSymbol{font-size:64px;color:#ffd75e;margin-right:10px}
+.wx{font-size:26px;color:#ffd75e}
+#newsList{font-size:24px}
+#newsList a{color:#f2f5f7;text-decoration:none}
+.fontBtn{font-size:18px;padding:4px 12px;margin-left:8px}
+#todoDate,#todoTime{font-size:18px;padding:6px;margin-top:8px}
+#alarmBanner{display:none;background:#b3261e;color:#fff;font-size:26px;padding:14px;border-radius:10px;margin-bottom:10px}
+.when{color:#8fd0ff;font-size:18px}
 </style></head><body><div id="wrap">
-<div id="clock">--:--</div><div id="date"></div>
+<div id="alarmBanner"></div><div id="clock">--:--</div><div id="date"></div>
 <div class="col">
 <div class="box"><h2>高雄天氣</h2>
-<div class="big" id="temp">23.3°C</div>
-<div class="line" id="cond">晴，體感 22.4°C，濕度 54%</div>
+<div class="big"><span id="wxSymbol">☀</span><span id="temp">23.8°C</span></div>
+<div class="line" id="cond">晴，體感 22.7°C，濕度 52%</div>
 <div class="line">今日 17-26°C，降雨機率 0%，預估雨量 0 mm</div>
-<div class="line">昨日 霧，18-25°C，濕度平均 79%（64-89%）</div>
+<div class="line">昨日 🌫 霧，18-25°C，濕度平均 79%（64-89%）</div>
 <div class="line">穿衣建議：短袖或薄長袖，早晚溫差大，帶件外套</div>
 <div class="line">雨具：可不帶傘</div>
-<div id="status">資料時間 2026-12-31 09:39</div></div>
-<div class="box"><h2>未來一週</h2><table><tr><td>12-31</td><td>霧</td><td>17-26°C</td><td>0%</td></tr><tr><td>01-01</td><td>陰</td><td>16-24°C</td><td>0%</td></tr><tr><td>01-02</td><td>陰</td><td>16-21°C</td><td>4%</td></tr><tr><td>01-03</td><td>陰</td><td>13-22°C</td><td>0%</td></tr><tr><td>01-04</td><td>晴</td><td>14-25°C</td><td>4%</td></tr><tr><td>01-05</td><td>毛毛雨</td><td>17-25°C</td><td>22%</td></tr><tr><td>01-06</td><td>毛毛雨</td><td>13-21°C</td><td>20%</td></tr></table></div>
+<div id="status">資料時間 2026-12-31 09:59</div></div>
+<div class="box"><h2>未來一週</h2><table><tr><td>12-31</td><td><span class="wx">🌫</span> 霧</td><td>17-26°C</td><td>0%</td></tr><tr><td>01-01</td><td><span class="wx">☁</span> 陰</td><td>16-24°C</td><td>0%</td></tr><tr><td>01-02</td><td><span class="wx">☁</span> 陰</td><td>16-21°C</td><td>4%</td></tr><tr><td>01-03</td><td><span class="wx">☁</span> 陰</td><td>13-22°C</td><td>0%</td></tr><tr><td>01-04</td><td><span class="wx">☀</span> 晴</td><td>14-25°C</td><td>4%</td></tr><tr><td>01-05</td><td><span class="wx">🌦</span> 毛毛雨</td><td>17-25°C</td><td>22%</td></tr><tr><td>01-06</td><td><span class="wx">🌦</span> 毛毛雨</td><td>13-21°C</td><td>20%</td></tr></table></div>
 </div>
 <div class="col">
-<div class="box"><h2>中央社頭條</h2><ul><li>川普簽署豪豬法案　加速對台軍售流程 <span class="nt">31 Dec 2026 05:52</span></li><li>台法首次合作人道援烏　聚焦能源領域估240萬人受惠 <span class="nt">30 Dec 2026 22:20</span></li><li>卓榮泰主持道安會報　明年目標行人死亡人數下降30% <span class="nt">30 Dec 2026 22:10</span></li><li>立院審假釋門檻修法　綠促開公聽會藍白主張直接審查 <span class="nt">30 Dec 2026 21:55</span></li><li>段宜康建議明年1月辭立委　林宜瑾：好好思考選區發展 <span class="nt">30 Dec 2026 21:54</span></li><li>農地違規超商列管702家　國土署：212家合法或停用遷移 <span class="nt">30 Dec 2026 20:04</span></li><li>統促黨辦「一國兩制」論壇　陸委會：幫派化運作盼解散案早日審結 <span class="nt">30 Dec 2026 19:33</span></li><li>台灣館事件延燒　光州雙年展代表理事遭解職稱成代罪羔羊 <span class="nt">30 Dec 2026 19:00</span></li></ul></div>
+<div class="box"><h2>中央社頭條 <button class="fontBtn" id="fontDown">A-</button><button class="fontBtn" id="fontUp">A+</button></h2><ul id="newsList"><li><a href="https://www.cna.com.tw/news/aipl/202612310016.aspx">川普簽署豪豬法案　加速對台軍售流程</a> <span class="nt">31 Dec 2026 05:52</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612300315.aspx">台法首次合作人道援烏　聚焦能源領域估240萬人受惠</a> <span class="nt">30 Dec 2026 22:20</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612300313.aspx">卓榮泰主持道安會報　明年目標行人死亡人數下降30%</a> <span class="nt">30 Dec 2026 22:10</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612300311.aspx">立院審假釋門檻修法　綠促開公聽會藍白主張直接審查</a> <span class="nt">30 Dec 2026 21:55</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612300310.aspx">段宜康建議明年1月辭立委　林宜瑾：好好思考選區發展</a> <span class="nt">30 Dec 2026 21:54</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612300295.aspx">農地違規超商列管702家　國土署：212家合法或停用遷移</a> <span class="nt">30 Dec 2026 20:04</span></li><li><a href="https://www.cna.com.tw/news/acn/202612300290.aspx">統促黨辦「一國兩制」論壇　陸委會：幫派化運作盼解散案早日審結</a> <span class="nt">30 Dec 2026 19:33</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612300279.aspx">台灣館事件延燒　光州雙年展代表理事遭解職稱成代罪羔羊</a> <span class="nt">30 Dec 2026 19:00</span></li></ul></div>
 <div class="box"><h2>今日待辦</h2>
-<input id="todoInput" type="text" placeholder="新增待辦"> <button id="addBtn">加入</button>
+<input id="todoInput" type="text" placeholder="新增待辦"> <button id="addBtn">加入</button><br>
+<input id="todoDate" type="date"> <input id="todoTime" type="time"> <span class="when">日期時間可留空；有填時間會鬧鐘提醒</span>
 <div id="todos"></div></div>
 </div>
 <div class="clear"></div>
@@ -54,18 +63,28 @@ var KEY="ipad2-todos";
 function loadTodos(){try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return[];}}
 function saveTodos(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
 function renderTodos(){var a=loadTodos();var h="";var i;
-for(i=0;i<a.length;i++){h+='<div class="todo"><input type="checkbox" data-i="'+i+'"'+(a[i].done?" checked":"")+'> '+(a[i].done?"<s>":"")+a[i].text.replace(/</g,"&lt;")+(a[i].done?"</s>":"")+'<a href="#" class="del" data-del="'+i+'">刪除</a></div>';}
+for(i=0;i<a.length;i++){h+='<div class="todo"><input type="checkbox" data-i="'+i+'"'+(a[i].done?" checked":"")+'> '+(a[i].done?"<s>":"")+a[i].text.replace(/</g,"&lt;")+(a[i].done?"</s>":"")+(a[i].when?' <span class="when">⏰ '+a[i].when+'</span>':"")+'<a href="#" class="del" data-del="'+i+'">刪除</a></div>';}
 document.getElementById("todos").innerHTML=h||'<div class="line">尚無待辦</div>';
 var boxes=document.getElementById("todos").getElementsByTagName("input");
 for(i=0;i<boxes.length;i++){boxes[i].onclick=function(){var a2=loadTodos();a2[this.getAttribute("data-i")].done=this.checked;saveTodos(a2);renderTodos();};}
 var dels=document.getElementById("todos").getElementsByTagName("a");
 for(i=0;i<dels.length;i++){dels[i].onclick=function(){var a2=loadTodos();a2.splice(this.getAttribute("data-del"),1);saveTodos(a2);renderTodos();return false;};}}
-document.getElementById("addBtn").onclick=function(){var v=document.getElementById("todoInput").value.replace(/^\s+|\s+$/g,"");if(!v)return;var a=loadTodos();a.push({text:v,done:false});saveTodos(a);document.getElementById("todoInput").value="";renderTodos();};
+document.getElementById("addBtn").onclick=function(){var v=document.getElementById("todoInput").value.replace(/^\s+|\s+$/g,"");if(!v)return;var a=loadTodos();var d=document.getElementById("todoDate").value;var tm=document.getElementById("todoTime").value;var when="";if(d&&tm)when=d+" "+tm;else if(tm){var nd=new Date();when=nd.getFullYear()+"-"+pad(nd.getMonth()+1)+"-"+pad(nd.getDate())+" "+tm;}else if(d)when=d+" 09:00";a.push({text:v,done:false,when:when,alarmed:false});saveTodos(a);document.getElementById("todoInput").value="";renderTodos();checkAlarms();};
 renderTodos();
+var newsSize=parseInt(localStorage.getItem("ipad2-news-size")||"24",10);
+function applyNewsSize(){if(newsSize<16)newsSize=16;if(newsSize>40)newsSize=40;document.getElementById("newsList").style.fontSize=newsSize+"px";try{localStorage.setItem("ipad2-news-size",newsSize);}catch(e){}}
+document.getElementById("fontUp").onclick=function(){newsSize+=2;applyNewsSize();};
+document.getElementById("fontDown").onclick=function(){newsSize-=2;applyNewsSize();};
+applyNewsSize();
+function beep(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ctx=new AC();var o=ctx.createOscillator();var g=ctx.createGain();o.frequency.value=880;g.gain.value=0.2;o.connect(g);g.connect(ctx.destination);o.start();setTimeout(function(){o.stop();ctx.close();},1200);}catch(e){}}
+function checkAlarms(){var a=loadTodos();var now=new Date();var changed=false;var i;
+for(i=0;i<a.length;i++){if(a[i].when&&!a[i].done&&!a[i].alarmed){var t=new Date(a[i].when.replace(" ","T"));if(now>=t){a[i].alarmed=true;changed=true;var b=document.getElementById("alarmBanner");b.style.display="block";b.innerHTML="⏰ 提醒："+a[i].text.replace(/</g,"&lt;")+"（"+a[i].when+"）";beep();setTimeout(function(){alert("提醒："+a[i].text);},100);}}}
+if(changed)saveTodos(a);}
+setInterval(checkAlarms,20000);checkAlarms();
 function refreshWeather(){var x=new XMLHttpRequest();
 x.open("GET","https://api.open-meteo.com/v1/forecast?latitude=22.62&longitude=120.31&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code&timezone=Asia%2FTaipei",true);
 x.onreadystatechange=function(){if(x.readyState===4){if(x.status===200){try{var j=JSON.parse(x.responseText);
-document.getElementById("temp").innerHTML=Math.round(j.current.temperature_2m*10)/10+"°C";
+document.getElementById("temp").innerHTML=Math.round(j.current.temperature_2m*10)/10+"°C";var sym={0:"☀",1:"🌤",2:"⛅",3:"☁",45:"🌫",48:"🌫",51:"🌦",53:"🌦",55:"🌦",61:"🌧",63:"🌧",65:"🌧",80:"🌦",81:"🌧",82:"🌧",95:"⛈",96:"⛈",99:"⛈"};document.getElementById("wxSymbol").innerHTML=sym[j.current.weather_code]||"☁";
 document.getElementById("status").innerHTML="天氣已更新 "+j.current.time.replace("T"," ");
 }catch(e){}}else{document.getElementById("status").innerHTML="天氣更新失敗，顯示上次資料";}}};
 x.send();}
