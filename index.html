@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1024">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>iPad 2 固定顯示器</title>
+<style>
+body{margin:0;background:#101418;color:#f2f5f7;font-family:sans-serif}
+#wrap{width:1004px;margin:0 auto;padding:10px}
+#clock{font-size:44px;font-weight:bold}
+#date{font-size:22px;color:#b9c6cf}
+.col{float:left;width:492px}
+.box{background:#1a2129;border-radius:10px;padding:14px;margin:0 10px 10px 0}
+h2{font-size:24px;margin:0 0 10px 0;color:#8fd0ff}
+.big{font-size:64px;font-weight:bold}
+.line{font-size:22px;line-height:1.5}
+table{width:100%;font-size:20px;border-collapse:collapse}
+td{padding:5px 4px;border-bottom:1px solid #2c3742}
+ul{margin:0;padding-left:22px;font-size:20px;line-height:1.55}
+.nt{color:#93a5b1;font-size:15px}
+#todoInput{font-size:20px;width:330px;padding:8px}
+button{font-size:20px;padding:8px 14px}
+.todo{font-size:22px;line-height:1.6}
+.del{color:#ff9a9a;margin-left:10px}
+.clear{clear:both}
+#status{color:#93a5b1;font-size:16px}
+</style></head><body><div id="wrap">
+<div id="clock">--:--</div><div id="date"></div>
+<div class="col">
+<div class="box"><h2>高雄天氣</h2>
+<div class="big" id="temp">23.3°C</div>
+<div class="line" id="cond">晴，體感 22.4°C，濕度 54%</div>
+<div class="line">今日 17-26°C，降雨機率 0%，預估雨量 0 mm</div>
+<div class="line">昨日 霧，18-25°C，濕度平均 79%（64-89%）</div>
+<div class="line">穿衣建議：短袖或薄長袖，早晚溫差大，帶件外套</div>
+<div class="line">雨具：可不帶傘</div>
+<div id="status">資料時間 2026-12-31 09:39</div></div>
+<div class="box"><h2>未來一週</h2><table><tr><td>12-31</td><td>霧</td><td>17-26°C</td><td>0%</td></tr><tr><td>01-01</td><td>陰</td><td>16-24°C</td><td>0%</td></tr><tr><td>01-02</td><td>陰</td><td>16-21°C</td><td>4%</td></tr><tr><td>01-03</td><td>陰</td><td>13-22°C</td><td>0%</td></tr><tr><td>01-04</td><td>晴</td><td>14-25°C</td><td>4%</td></tr><tr><td>01-05</td><td>毛毛雨</td><td>17-25°C</td><td>22%</td></tr><tr><td>01-06</td><td>毛毛雨</td><td>13-21°C</td><td>20%</td></tr></table></div>
+</div>
+<div class="col">
+<div class="box"><h2>中央社頭條</h2><ul><li>川普簽署豪豬法案　加速對台軍售流程 <span class="nt">31 Dec 2026 05:52</span></li><li>台法首次合作人道援烏　聚焦能源領域估240萬人受惠 <span class="nt">30 Dec 2026 22:20</span></li><li>卓榮泰主持道安會報　明年目標行人死亡人數下降30% <span class="nt">30 Dec 2026 22:10</span></li><li>立院審假釋門檻修法　綠促開公聽會藍白主張直接審查 <span class="nt">30 Dec 2026 21:55</span></li><li>段宜康建議明年1月辭立委　林宜瑾：好好思考選區發展 <span class="nt">30 Dec 2026 21:54</span></li><li>農地違規超商列管702家　國土署：212家合法或停用遷移 <span class="nt">30 Dec 2026 20:04</span></li><li>統促黨辦「一國兩制」論壇　陸委會：幫派化運作盼解散案早日審結 <span class="nt">30 Dec 2026 19:33</span></li><li>台灣館事件延燒　光州雙年展代表理事遭解職稱成代罪羔羊 <span class="nt">30 Dec 2026 19:00</span></li></ul></div>
+<div class="box"><h2>今日待辦</h2>
+<input id="todoInput" type="text" placeholder="新增待辦"> <button id="addBtn">加入</button>
+<div id="todos"></div></div>
+</div>
+<div class="clear"></div>
+</div>
+<script>
+function pad(n){return (n<10?"0":"")+n;}
+function tick(){var d=new Date();var wk=["日","一","二","三","四","五","六"];
+document.getElementById("clock").innerHTML=pad(d.getHours())+":"+pad(d.getMinutes());
+document.getElementById("date").innerHTML=d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日 星期"+wk[d.getDay()];}
+tick();setInterval(tick,30000);
+var KEY="ipad2-todos";
+function loadTodos(){try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return[];}}
+function saveTodos(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+function renderTodos(){var a=loadTodos();var h="";var i;
+for(i=0;i<a.length;i++){h+='<div class="todo"><input type="checkbox" data-i="'+i+'"'+(a[i].done?" checked":"")+'> '+(a[i].done?"<s>":"")+a[i].text.replace(/</g,"&lt;")+(a[i].done?"</s>":"")+'<a href="#" class="del" data-del="'+i+'">刪除</a></div>';}
+document.getElementById("todos").innerHTML=h||'<div class="line">尚無待辦</div>';
+var boxes=document.getElementById("todos").getElementsByTagName("input");
+for(i=0;i<boxes.length;i++){boxes[i].onclick=function(){var a2=loadTodos();a2[this.getAttribute("data-i")].done=this.checked;saveTodos(a2);renderTodos();};}
+var dels=document.getElementById("todos").getElementsByTagName("a");
+for(i=0;i<dels.length;i++){dels[i].onclick=function(){var a2=loadTodos();a2.splice(this.getAttribute("data-del"),1);saveTodos(a2);renderTodos();return false;};}}
+document.getElementById("addBtn").onclick=function(){var v=document.getElementById("todoInput").value.replace(/^\s+|\s+$/g,"");if(!v)return;var a=loadTodos();a.push({text:v,done:false});saveTodos(a);document.getElementById("todoInput").value="";renderTodos();};
+renderTodos();
+function refreshWeather(){var x=new XMLHttpRequest();
+x.open("GET","https://api.open-meteo.com/v1/forecast?latitude=22.62&longitude=120.31&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code&timezone=Asia%2FTaipei",true);
+x.onreadystatechange=function(){if(x.readyState===4){if(x.status===200){try{var j=JSON.parse(x.responseText);
+document.getElementById("temp").innerHTML=Math.round(j.current.temperature_2m*10)/10+"°C";
+document.getElementById("status").innerHTML="天氣已更新 "+j.current.time.replace("T"," ");
+}catch(e){}}else{document.getElementById("status").innerHTML="天氣更新失敗，顯示上次資料";}}};
+x.send();}
+refreshWeather();setInterval(refreshWeather,1800000);
+setTimeout(function(){location.reload();},1800000);
+</script></body></html>
