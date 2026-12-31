@@ -110,14 +110,15 @@ def main():
                       round(daily["temperature_2m_min"][0]),
                       round(daily["temperature_2m_max"][0]), yavg, min(hum), max(hum)),
                   page, flags=re.S)
-    page = re.sub(r'<div class="line">穿衣建議：.*?</div>',
-                  '<div class="line">穿衣建議：%s</div>' % cloth, page, flags=re.S)
-    page = re.sub(r'<div class="line">雨具：.*?</div>',
-                  '<div class="line">雨具：%s</div>' % umb, page, flags=re.S)
+    page = re.sub(r'<div class="advice">穿衣建議：.*?</div>',
+                  '<div class="advice">穿衣建議：%s</div>' % cloth, page, flags=re.S)
+    page = re.sub(r'(<div class="advice">雨具：).*?( <button)',
+                  r'\g<1>%s\g<2>' % umb, page, flags=re.S)
     page = re.sub(r'<div id="status">.*?</div>',
                   '<div id="status">資料時間 %s</div>' % now, page, flags=re.S)
     page = re.sub(r'<table>.*?</table>', '<table>%s</table>' % rows, page, flags=re.S)
     page = re.sub(r'<ul id="newsList">.*?</ul>', '<ul id="newsList">%s</ul>' % news, page, flags=re.S)
+    page = re.sub(r'<ul id="newsListBig">.*?</ul>', '<ul id="newsListBig">%s</ul>' % news, page, flags=re.S)
     open("index.html", "w", encoding="utf-8").write(page)
     print("updated", now, "news", len(items))
 
