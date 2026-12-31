@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=1024, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>iPad 2 固定顯示器</title>
@@ -8,16 +8,16 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:#101418;color:#f2f5f7;font-family:sans-serif}
 #alarmBanner{display:none;position:absolute;top:0;left:0;right:0;z-index:9;background:#b3261e;color:#fff;font-size:26px;padding:14px;text-align:center}
-#pages{width:3072px;height:100%;-webkit-transition:-webkit-transform .35s;transition:transform .35s}
-.page{float:left;width:1024px;height:100%;padding:12px 16px 34px 16px;overflow:hidden}
+#pages{width:300%;height:100%;-webkit-transition:-webkit-transform .35s;transition:transform .35s}
+.page{float:left;width:33.333%;height:100%;padding:12px 16px 34px 16px;overflow:hidden}
 #dots{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:18px;color:#5b6b76;z-index:5}
 #dots b{color:#8fd0ff}
 header{height:62px}
 #clock{float:left;font-size:48px;font-weight:bold;line-height:56px}
 #date{float:left;font-size:24px;color:#b9c6cf;margin:24px 0 0 18px}
 .hint{float:right;font-size:17px;color:#7d8f9b;margin-top:30px}
-.colL{float:left;width:496px}
-.colR{float:right;width:484px}
+.colL{float:left;width:50.5%}
+.colR{float:right;width:49%}
 .box{background:#1a2129;border-radius:12px;padding:12px 16px;margin-bottom:12px;overflow:hidden}
 h2{font-size:23px;margin:0 0 8px 0;color:#8fd0ff}
 .big{font-size:92px;font-weight:bold;line-height:104px;white-space:nowrap}
@@ -44,22 +44,52 @@ button{font-size:19px;padding:7px 14px}
 .when{color:#8fd0ff;font-size:17px}
 #todosBig .when{font-size:23px}
 .bigTitle{font-size:36px;margin:6px 0 14px 0;color:#8fd0ff}
+
+@media (orientation:portrait){
+header{height:54px}
+#clock{font-size:40px;line-height:48px}
+#date{font-size:20px;margin-top:20px}
+.hint{display:none}
+.colL,.colR{float:none;width:100%}
+.box{padding:10px 14px;margin-bottom:10px}
+h2{font-size:20px;margin-bottom:5px}
+.big{font-size:72px;line-height:84px}
+#wxSymbol{width:76px;height:76px}
+#wxSymbol svg{width:76px;height:76px}
+.line{font-size:19px;line-height:1.4}
+table{font-size:18px}
+td{padding:2px 4px}
+.wx{font-size:20px}
+#newsList li:nth-child(n+6){display:none}
+#todos .todo:nth-child(n+4){display:none}
+.todo{font-size:19px;line-height:1.45}
+.bigTitle{font-size:30px}
+#newsListBig{line-height:1.45}
+input[type=text]{width:420px}
+}
+
+#sleepScreen{display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:#000;z-index:20;text-align:center}
+#sleepClock{color:#2c343a;font-size:64px;margin-top:300px}
+#sleepHint{color:#2c343a;font-size:20px;margin-top:14px}
+#settings{display:none;position:absolute;top:70px;right:16px;z-index:15;background:#222b34;border:1px solid #3a4652;border-radius:12px;padding:18px 22px;font-size:21px;line-height:2}
+#settings input[type=time]{font-size:20px}
+#gearBtn{float:right;font-size:20px;margin-top:16px;margin-left:12px}
 </style></head><body>
 <div id="alarmBanner"></div>
 <div id="pages">
 
 <div class="page">
-<header><div id="clock">--:--</div><div id="date"></div><div class="hint">← 左滑看新聞・待辦放大</div></header>
+<header><div id="clock">--:--</div><div id="date"></div><button id="gearBtn">⚙ 顯示時間</button><div class="hint">← 左滑看新聞・待辦放大</div></header>
 <div class="colL">
 <div class="box"><h2>高雄天氣</h2>
-<div class="big"><span id="wxSymbol"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="20" fill="#ffd75e"/><g stroke="#ffd75e" stroke-width="7" stroke-linecap="round"><line x1="48" y1="4" x2="48" y2="18"/><line x1="48" y1="78" x2="48" y2="92"/><line x1="4" y1="48" x2="18" y2="48"/><line x1="78" y1="48" x2="92" y2="48"/><line x1="17" y1="17" x2="27" y2="27"/><line x1="69" y1="69" x2="79" y2="79"/><line x1="79" y1="17" x2="69" y2="27"/><line x1="27" y1="69" x2="17" y2="79"/></g></svg></span><span id="temp">25.2°C</span></div>
-<div class="line" id="cond">晴，體感 24.4°C，濕度 47%</div>
+<div class="big"><span id="wxSymbol"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="20" fill="#ffd75e"/><g stroke="#ffd75e" stroke-width="7" stroke-linecap="round"><line x1="48" y1="4" x2="48" y2="18"/><line x1="48" y1="78" x2="48" y2="92"/><line x1="4" y1="48" x2="18" y2="48"/><line x1="78" y1="48" x2="92" y2="48"/><line x1="17" y1="17" x2="27" y2="27"/><line x1="69" y1="69" x2="79" y2="79"/><line x1="79" y1="17" x2="69" y2="27"/><line x1="27" y1="69" x2="17" y2="79"/></g></svg></span><span id="temp">25.7°C</span></div>
+<div class="line" id="cond">晴，體感 25.0°C，濕度 47%</div>
 <div class="line">今日 17-26°C，降雨機率 0%，預估雨量 0 mm</div>
 <div class="line">昨日 🌫 霧，18-25°C，濕度平均 79%（64-89%）</div>
 <div class="advice">穿衣建議：短袖或薄長袖，早晚溫差大，帶件外套</div>
 <div class="advice">雨具：可不帶傘 <button class="fontBtn" id="adviceDown">A-</button><button class="fontBtn" id="adviceUp">A+</button></div>
-<div id="status">資料時間 2026-12-31 10:59</div></div>
-<div class="box"><h2>未來一週</h2><table><tr><td>12-31</td><td><span class="wx">🌫</span> 霧</td><td>17-26°C</td><td>0%</td></tr><tr><td>01-01</td><td><span class="wx">☁</span> 陰</td><td>16-24°C</td><td>0%</td></tr><tr><td>01-02</td><td><span class="wx">☁</span> 陰</td><td>16-21°C</td><td>4%</td></tr><tr><td>01-03</td><td><span class="wx">☁</span> 陰</td><td>13-22°C</td><td>0%</td></tr><tr><td>01-04</td><td><span class="wx">☀</span> 晴</td><td>14-25°C</td><td>4%</td></tr><tr><td>01-05</td><td><span class="wx">🌦</span> 毛毛雨</td><td>17-25°C</td><td>22%</td></tr><tr><td>01-06</td><td><span class="wx">🌦</span> 毛毛雨</td><td>13-21°C</td><td>20%</td></tr></table></div>
+<div id="status">資料時間 2026-12-31 11:15</div></div>
+<div class="box"><h2>未來一週</h2><table><tr><td>12-31</td><td><span class="wx">🌫</span> 霧</td><td>17-26°C</td><td>0%</td></tr><tr><td>01-01</td><td><span class="wx">☁</span> 陰</td><td>16-24°C</td><td>0%</td></tr><tr><td>01-02</td><td><span class="wx">☁</span> 陰</td><td>16-21°C</td><td>2%</td></tr><tr><td>01-03</td><td><span class="wx">☁</span> 陰</td><td>13-22°C</td><td>0%</td></tr><tr><td>01-04</td><td><span class="wx">☀</span> 晴</td><td>14-25°C</td><td>6%</td></tr><tr><td>01-05</td><td><span class="wx">🌦</span> 毛毛雨</td><td>17-25°C</td><td>21%</td></tr><tr><td>01-06</td><td><span class="wx">🌦</span> 毛毛雨</td><td>13-21°C</td><td>21%</td></tr></table></div>
 </div>
 <div class="colR">
 <div class="box"><h2>中央社頭條 <button class="fontBtn" id="fontDown">A-</button><button class="fontBtn" id="fontUp">A+</button></h2><ul id="newsList"><li><a href="https://www.cna.com.tw/news/aipl/202612310016.aspx">川普簽署豪豬法案　加速對台軍售流程</a> <span class="nt">31 Dec 2026 05:52</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612300315.aspx">台法首次合作人道援烏　聚焦能源領域估240萬人受惠</a> <span class="nt">30 Dec 2026 22:20</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612300313.aspx">卓榮泰主持道安會報　明年目標行人死亡人數下降30%</a> <span class="nt">30 Dec 2026 22:10</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612300311.aspx">立院審假釋門檻修法　綠促開公聽會藍白主張直接審查</a> <span class="nt">30 Dec 2026 21:55</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612300310.aspx">段宜康建議明年1月辭立委　林宜瑾：好好思考選區發展</a> <span class="nt">30 Dec 2026 21:54</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612300295.aspx">農地違規超商列管702家　國土署：212家合法或停用遷移</a> <span class="nt">30 Dec 2026 20:04</span></li><li><a href="https://www.cna.com.tw/news/acn/202612300290.aspx">統促黨辦「一國兩制」論壇　陸委會：幫派化運作盼解散案早日審結</a> <span class="nt">30 Dec 2026 19:33</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612300279.aspx">台灣館事件延燒　光州雙年展代表理事遭解職稱成代罪羔羊</a> <span class="nt">30 Dec 2026 19:00</span></li></ul></div>
@@ -83,6 +113,21 @@ button{font-size:19px;padding:7px 14px}
 </div>
 
 </div>
+
+<div id="settings">
+<div><b>顯示時間設定</b></div>
+<div>平日早上 <input type="time" id="sM1"> 到 <input type="time" id="sM2"></div>
+<div>平日下午 <input type="time" id="sE1"> 到 <input type="time" id="sE2"></div>
+<div><label><input type="checkbox" id="sWeekend"> 假日（六、日）整天顯示</label></div>
+<div><label><input type="checkbox" id="sEnabled"> 啟用顯示時間（時段外黑屏休眠）</label></div>
+<div>閒置鎖定 <select id="sIdle" style="font-size:20px">
+<option value="0">關閉</option><option value="1">1 分鐘</option><option value="2">2 分鐘</option>
+<option value="5">5 分鐘</option><option value="10">10 分鐘</option><option value="15">15 分鐘</option>
+<option value="30">30 分鐘</option><option value="60">60 分鐘</option></select>（沒碰螢幕就黑屏鎖定）</div>
+<div><button id="saveSettings">儲存</button> <button id="closeSettings">關閉</button></div>
+</div>
+<div id="lockScreen" style="display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:#000;z-index:21;text-align:center"><div id="lockClock" style="color:#2c343a;font-size:64px;margin-top:300px">--:--</div><div style="color:#2c343a;font-size:20px;margin-top:14px">已鎖定・點一下螢幕解鎖</div></div>
+<div id="sleepScreen"><div id="sleepClock">--:--</div><div id="sleepHint">休眠中・點一下螢幕暫時喚醒 10 分鐘</div></div>
 <div id="dots"><b>●</b> ○ ○</div>
 <script>
 function pad(n){return (n<10?"0":"")+n;}
@@ -91,9 +136,12 @@ document.getElementById("clock").innerHTML=pad(d.getHours())+":"+pad(d.getMinute
 document.getElementById("date").innerHTML=d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日 星期"+wk[d.getDay()];}
 tick();setInterval(tick,30000);
 var pageIdx=0;
+function pageW(){return window.innerWidth||document.documentElement.clientWidth;}
 function goPage(i){if(i<0)i=0;if(i>2)i=2;pageIdx=i;var p=document.getElementById("pages");
-p.style.webkitTransform="translateX("+(-1024*i)+"px)";p.style.transform="translateX("+(-1024*i)+"px)";
+p.style.webkitTransform="translateX("+(-pageW()*i)+"px)";p.style.transform="translateX("+(-pageW()*i)+"px)";
 var dots=["<b>●</b> ○ ○","○ <b>●</b> ○","○ ○ <b>●</b>"];document.getElementById("dots").innerHTML=dots[i];}
+window.addEventListener("resize",function(){goPage(pageIdx);},false);
+window.addEventListener("orientationchange",function(){setTimeout(function(){goPage(pageIdx);},300);},false);
 var touchX=null;
 document.addEventListener("touchstart",function(e){touchX=e.touches[0].clientX;},false);
 document.addEventListener("touchend",function(e){if(touchX===null)return;var dx=e.changedTouches[0].clientX-touchX;touchX=null;
@@ -159,7 +207,7 @@ if(c===0)body=sun;else if(c===1||c===2)body=part;else if(c===45||c===48)body=fog
 else if(c===95||c===96||c===99)body=thunder;
 else if(c===51||c===53||c===55||c===61||c===63||c===65||c===80||c===81||c===82)body=rain;
 return '<svg width="96" height="96" viewBox="0 0 96 96">'+body+'</svg>';}
-function refreshWeather(){var x=new XMLHttpRequest();
+function refreshWeather(){if(typeof shouldShow==="function"&&!shouldShow())return;var x=new XMLHttpRequest();
 x.open("GET","https://api.open-meteo.com/v1/forecast?latitude=22.62&longitude=120.31&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code&timezone=Asia%2FTaipei",true);
 x.onreadystatechange=function(){if(x.readyState===4){if(x.status===200){try{var j=JSON.parse(x.responseText);
 document.getElementById("temp").innerHTML=Math.round(j.current.temperature_2m*10)/10+"°C";
@@ -168,5 +216,56 @@ document.getElementById("status").innerHTML="天氣已更新 "+j.current.time.re
 }catch(e){}}else{document.getElementById("status").innerHTML="天氣更新失敗，顯示上次資料";}}};
 x.send();}
 refreshWeather();setInterval(refreshWeather,1800000);
-setTimeout(function(){location.reload();},1800000);
+
+/* display schedule */
+var SCHED_KEY="ipad2-schedule";
+function loadSched(){var d={enabled:true,m1:"05:00",m2:"08:00",e1:"16:30",e2:"00:00",weekend:true};
+try{var s=JSON.parse(localStorage.getItem(SCHED_KEY)||"null");if(s)return s;}catch(e){}return d;}
+function toMin(t){var p=t.split(":");return parseInt(p[0],10)*60+parseInt(p[1],10);}
+function inRange(now,a,b){var s=toMin(a),e=toMin(b);if(e===0)e=1440;
+if(s<=e)return now>=s&&now<e;return now>=s||now<e;}
+var wakeUntil=0;
+function shouldShow(){var s=loadSched();if(!s.enabled)return true;
+if(new Date().getTime()<wakeUntil)return true;
+var d=new Date();var day=d.getDay();
+if((day===0||day===6)&&s.weekend)return true;
+var now=d.getHours()*60+d.getMinutes();
+return inRange(now,s.m1,s.m2)||inRange(now,s.e1,s.e2);}
+function checkSleep(){var el=document.getElementById("sleepScreen");var show=shouldShow();
+el.style.display=show?"none":"block";
+if(!show){var d=new Date();document.getElementById("sleepClock").innerHTML=pad(d.getHours())+":"+pad(d.getMinutes());}}
+document.getElementById("sleepScreen").onclick=function(){wakeUntil=new Date().getTime()+600000;checkSleep();refreshWeather();};
+setInterval(checkSleep,30000);checkSleep();
+function openSettings(){var s=loadSched();
+document.getElementById("sM1").value=s.m1;document.getElementById("sM2").value=s.m2;
+document.getElementById("sE1").value=s.e1;document.getElementById("sE2").value=s.e2;
+document.getElementById("sWeekend").checked=!!s.weekend;
+document.getElementById("sEnabled").checked=!!s.enabled;
+document.getElementById("sIdle").value=String(s.idle||0);
+document.getElementById("settings").style.display="block";}
+document.getElementById("gearBtn").onclick=openSettings;
+document.getElementById("closeSettings").onclick=function(){document.getElementById("settings").style.display="none";};
+document.getElementById("saveSettings").onclick=function(){var s={
+m1:document.getElementById("sM1").value||"05:00",m2:document.getElementById("sM2").value||"08:00",
+e1:document.getElementById("sE1").value||"16:30",e2:document.getElementById("sE2").value||"00:00",
+weekend:document.getElementById("sWeekend").checked,
+enabled:document.getElementById("sEnabled").checked,
+idle:parseInt(document.getElementById("sIdle").value,10)||0};
+try{localStorage.setItem(SCHED_KEY,JSON.stringify(s));}catch(e){}
+document.getElementById("settings").style.display="none";wakeUntil=0;checkSleep();resetIdle();};
+
+/* idle lock */
+var idleTimer=null;
+function resetIdle(){var s=loadSched();var mins=s.idle||0;
+if(idleTimer)clearTimeout(idleTimer);
+if(mins>0){idleTimer=setTimeout(function(){
+var d=new Date();document.getElementById("lockClock").innerHTML=pad(d.getHours())+":"+pad(d.getMinutes());
+document.getElementById("lockScreen").style.display="block";},mins*60000);}}
+document.addEventListener("touchstart",resetIdle,false);
+document.addEventListener("click",resetIdle,false);
+document.getElementById("lockScreen").onclick=function(){
+document.getElementById("lockScreen").style.display="none";resetIdle();refreshWeather();};
+resetIdle();
+function scheduleReload(){setTimeout(function(){if(shouldShow())location.reload();else scheduleReload();},1800000);}
+scheduleReload();
 </script></body></html>
