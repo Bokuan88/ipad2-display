@@ -9,27 +9,28 @@
 html,body{height:100%;margin:0;overflow:hidden;background:#101418;color:#f2f5f7;font-family:sans-serif}
 #alarmBanner{display:none;position:absolute;top:0;left:0;right:0;z-index:9;background:#b3261e;color:#fff;font-size:26px;padding:14px;text-align:center}
 #pages{width:300%;height:100%;-webkit-transition:-webkit-transform .35s;transition:transform .35s}
-.page{float:left;width:33.333%;height:100%;padding:12px 16px 34px 16px;overflow:hidden}
+.page{float:left;width:33.333%;height:100%;padding:10px 14px 30px 14px;overflow:hidden}
 #dots{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:18px;color:#5b6b76;z-index:5}
 #dots b{color:#8fd0ff}
-header{height:62px}
-#clock{float:left;font-size:48px;font-weight:bold;line-height:56px}
-#date{float:left;font-size:24px;color:#b9c6cf;margin:24px 0 0 18px}
+header{height:54px}
+#clock{float:left;font-size:42px;font-weight:bold;line-height:50px}
+#date{float:left;font-size:21px;color:#b9c6cf;margin:20px 0 0 14px}
 .hint{float:right;font-size:17px;color:#7d8f9b;margin-top:30px}
 .colL{float:left;width:50.5%}
 .colR{float:right;width:49%}
-.box{background:#1a2129;border-radius:12px;padding:12px 16px;margin-bottom:12px;overflow:hidden}
-h2{font-size:23px;margin:0 0 8px 0;color:#8fd0ff}
-.big{font-size:92px;font-weight:bold;line-height:104px;white-space:nowrap}
-#wxSymbol{display:inline-block;width:96px;height:96px;margin-right:14px;vertical-align:top}
-.line{font-size:21px;line-height:1.45;white-space:nowrap}
-.advice{font-size:23px;line-height:1.45}
+.box{background:#1a2129;border-radius:12px;padding:10px 14px;margin-bottom:10px;overflow:hidden}
+h2{font-size:21px;margin:0 0 5px 0;color:#8fd0ff}
+.big{font-size:78px;font-weight:bold;line-height:88px;white-space:nowrap}
+#wxSymbol{display:inline-block;width:82px;height:82px;margin-right:12px;vertical-align:top}
+#wxSymbol svg{width:82px;height:82px}
+.line{font-size:19px;line-height:1.38;white-space:nowrap}
+.advice{font-size:21px;line-height:1.38}
 .fontBtn{font-size:17px;padding:3px 12px;margin-left:8px;vertical-align:middle}
 #status{color:#93a5b1;font-size:15px;margin-top:4px}
-table{width:100%;font-size:20px;border-collapse:collapse}
-td{padding:4px 4px;border-bottom:1px solid #2c3742;white-space:nowrap}
-.wx{font-size:24px;color:#ffd75e}
-ul{margin:0;padding-left:22px;line-height:1.42}
+table{width:100%;font-size:18px;border-collapse:collapse}
+td{padding:2px 4px;border-bottom:1px solid #2c3742;white-space:nowrap}
+.wx{font-size:21px;color:#ffd75e}
+ul{margin:0;padding-left:22px;line-height:1.34}
 #newsList{font-size:20px}
 #newsListBig{font-size:32px;line-height:1.5}
 ul a{color:#f2f5f7;text-decoration:none}
@@ -38,7 +39,7 @@ ul a{color:#f2f5f7;text-decoration:none}
 input[type=text]{font-size:19px;width:300px;padding:7px}
 input[type=date],input[type=time]{font-size:17px;padding:5px;margin-top:8px}
 button{font-size:19px;padding:7px 14px}
-.todo{font-size:21px;line-height:1.55}
+.todo{font-size:20px;line-height:1.45}
 #todosBig .todo{font-size:30px;line-height:1.7}
 .del{color:#ff9a9a;margin-left:10px;font-size:17px}
 .when{color:#8fd0ff;font-size:17px}
@@ -105,12 +106,12 @@ button{font-size:17px;padding:5px 12px}
 <div class="colL">
 <div class="box"><h2>高雄天氣</h2>
 <div class="big"><span id="wxSymbol"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="20" fill="#ffd75e"/><g stroke="#ffd75e" stroke-width="7" stroke-linecap="round"><line x1="48" y1="4" x2="48" y2="18"/><line x1="48" y1="78" x2="48" y2="92"/><line x1="4" y1="48" x2="18" y2="48"/><line x1="78" y1="48" x2="92" y2="48"/><line x1="17" y1="17" x2="27" y2="27"/><line x1="69" y1="69" x2="79" y2="79"/><line x1="79" y1="17" x2="69" y2="27"/><line x1="27" y1="69" x2="17" y2="79"/></g></svg></span><span id="temp">26.2°C</span></div>
-<div class="line" id="cond">晴，體感 25.6°C，濕度 48%</div>
+<div class="line" id="cond">晴，體感 25.5°C，濕度 48%</div>
 <div class="line">今日 17-26°C，降雨機率 0%，預估雨量 0 mm</div>
 <div class="line">昨日 🌫 霧，18-25°C，濕度平均 79%（64-89%）</div>
 <div class="advice">穿衣建議：短袖或薄長袖，早晚溫差大，帶件外套</div>
 <div class="advice">雨具：可不帶傘 <button class="fontBtn" id="adviceDown">A-</button><button class="fontBtn" id="adviceUp">A+</button></div>
-<div id="status">資料時間 2026-12-31 13:06</div></div>
+<div id="status">資料時間 2026-12-31 13:18</div></div>
 <div class="box"><h2>未來一週</h2><table><tr><td>12-31</td><td><span class="wx">🌫</span> 霧</td><td>17-26°C</td><td>0%</td></tr><tr><td>01-01</td><td><span class="wx">☁</span> 陰</td><td>16-24°C</td><td>0%</td></tr><tr><td>01-02</td><td><span class="wx">☁</span> 陰</td><td>16-21°C</td><td>2%</td></tr><tr><td>01-03</td><td><span class="wx">☁</span> 陰</td><td>13-22°C</td><td>0%</td></tr><tr><td>01-04</td><td><span class="wx">☀</span> 晴</td><td>14-25°C</td><td>6%</td></tr><tr><td>01-05</td><td><span class="wx">🌦</span> 毛毛雨</td><td>17-25°C</td><td>21%</td></tr><tr><td>01-06</td><td><span class="wx">🌦</span> 毛毛雨</td><td>13-21°C</td><td>21%</td></tr></table></div>
 </div>
 <div class="colR">
@@ -180,7 +181,7 @@ function todayStr(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()
 function sortedTodos(){var a=loadTodos();var t=todayStr();var i;var out=[];
 for(i=0;i<a.length;i++){var it=a[i];var due=it.when?it.when.substring(0,10):"";
 var rank;if(it.done)rank=4;else if(due&&due<=t)rank=0;else if(due)rank=1;else rank=2;
-out.push({item:it,idx:i,rank:rank,due:due||"9999-99-99"});}
+out.push({item:it,idx:i,rank:rank,due:it.when||"9999-99-99 99:99"});}
 out.sort(function(x,y){if(x.rank!==y.rank)return x.rank-y.rank;
 if(x.due!==y.due)return x.due<y.due?-1:1;return x.idx-y.idx;});
 return out;}
