@@ -108,6 +108,41 @@ button{font-size:17px;padding:5px 12px}
 #addBtn{font-size:24px;padding:8px 26px}
 #cancelAdd{font-size:24px;padding:8px 26px;margin-left:12px}
 .todayTag{background:#b3261e;color:#fff;border-radius:6px;padding:1px 8px;font-size:16px;margin-left:8px;white-space:nowrap}
+
+/* ===== 可愛風主題 ===== */
+html,body{background:#ffeef7;color:#4a3f55}
+body{background:-webkit-linear-gradient(top,#ffe3f1 0%,#e6f3ff 55%,#fff6d9 100%);background:linear-gradient(to bottom,#ffe3f1 0%,#e6f3ff 55%,#fff6d9 100%)}
+.box{background:rgba(255,255,255,.9);border:3px solid #ffd3e6;border-radius:20px;position:relative}
+#newsBox{border-color:#bfe3ff}
+#todoBox{border-color:#ffe3a8}
+h2{color:#e5639a}
+#newsBox h2{color:#3d9be9}
+#todoBox h2{color:#f59e0b}
+.big{color:#ff7bab}
+#clock{color:#e5639a}
+#date{color:#8a7a99}
+#phraseEn{color:#f59e0b}
+#phraseZh{color:#8a7a99}
+.line{color:#5b4d6b}
+.advice{color:#e5639a;font-weight:bold}
+#status{color:#b3a3c2}
+td{border-bottom:2px dotted #f3d7e6;color:#5b4d6b}
+.wx{color:#ffb703}
+ul a{color:#4a3f55}
+.nt{color:#b3a3c2}
+button{background:#ffe3f1;border:2px solid #ffb7d5;border-radius:14px;color:#c94f86}
+.fontBtn{background:#e6f3ff;border-color:#bfe3ff;color:#3d9be9}
+.todayTag{background:#ff7bab}
+.when{color:#3d9be9}
+.del{color:#ff7bab}
+.bigTitle{color:#e5639a}
+#dots{color:#d8b7cc}
+#dots b{color:#ff7bab}
+#settings,#addModal,#todoDetail{background:#fff7fb;border:3px solid #ffd3e6;color:#4a3f55}
+#addModal h3{color:#e5639a}
+.preset{background:#fff3d6;border-color:#ffe3a8;color:#b97e10}
+.sticker{position:absolute;pointer-events:none;z-index:2}
+.paw{position:absolute;pointer-events:none;color:#ffc7de;font-size:20px;z-index:1}
 </style></head><body>
 <div id="alarmBanner"></div>
 <div id="pages">
@@ -115,26 +150,26 @@ button{font-size:17px;padding:5px 12px}
 <div class="page">
 <header><div id="clock">--:--</div><div id="date"></div><button id="gearBtn">⚙</button><div id="phrase"><div id="phraseEn">Take your time.</div><div id="phraseZh">慢慢來，不用急。</div></div></header>
 <div class="colL">
-<div class="box"><h2>高雄天氣</h2>
-<div class="big"><span id="wxSymbol"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="20" fill="#ffd75e"/><g stroke="#ffd75e" stroke-width="7" stroke-linecap="round"><line x1="48" y1="4" x2="48" y2="18"/><line x1="48" y1="78" x2="48" y2="92"/><line x1="4" y1="48" x2="18" y2="48"/><line x1="78" y1="48" x2="92" y2="48"/><line x1="17" y1="17" x2="27" y2="27"/><line x1="69" y1="69" x2="79" y2="79"/><line x1="79" y1="17" x2="69" y2="27"/><line x1="27" y1="69" x2="17" y2="79"/></g></svg></span><span id="temp">25.4°C</span></div>
-<div class="line" id="cond">晴，體感 24.4°C，濕度 52%</div>
+<div class="box"><svg class="sticker" style="right:8px;top:2px" width="54" height="54" viewBox="0 0 60 60"><polygon points="10,22 14,4 28,14" fill="#ffb7d5"/><polygon points="50,22 46,4 32,14" fill="#ffb7d5"/><circle cx="30" cy="34" r="22" fill="#ffd9ea"/><circle cx="22" cy="32" r="3" fill="#4a3f55"/><circle cx="38" cy="32" r="3" fill="#4a3f55"/><polygon points="27,39 33,39 30,43" fill="#ff7bab"/><path d="M30 43 Q26 48 21 45 M30 43 Q34 48 39 45" stroke="#c94f86" fill="none" stroke-width="2"/><circle cx="14" cy="40" r="4" fill="#ffb7d5"/><circle cx="46" cy="40" r="4" fill="#ffb7d5"/></svg><h2>♥ 高雄天氣</h2>
+<div class="big"><span id="wxSymbol"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="20" fill="#ffd75e"/><g stroke="#ffd75e" stroke-width="7" stroke-linecap="round"><line x1="48" y1="4" x2="48" y2="18"/><line x1="48" y1="78" x2="48" y2="92"/><line x1="4" y1="48" x2="18" y2="48"/><line x1="78" y1="48" x2="92" y2="48"/><line x1="17" y1="17" x2="27" y2="27"/><line x1="69" y1="69" x2="79" y2="79"/><line x1="79" y1="17" x2="69" y2="27"/><line x1="27" y1="69" x2="17" y2="79"/></g></svg></span><span id="temp">24.2°C</span></div>
+<div class="line" id="cond">晴，體感 23.7°C，濕度 59%</div>
 <div class="line">今日 17-27°C，降雨機率 0%，預估雨量 0 mm</div>
 <div class="line">昨日 🌫 霧，18-25°C，濕度平均 79%（64-89%）</div>
 <div class="advice">穿衣建議：短袖或薄長袖，早晚溫差大，帶件外套</div>
 <div class="advice">雨具：可不帶傘 <button class="fontBtn" id="adviceDown">A-</button><button class="fontBtn" id="adviceUp">A+</button></div>
-<div id="status">資料時間 2026-12-31 17:06</div></div>
-<div class="box"><h2>未來一週</h2><table><tr><td>12-31</td><td><span class="wx">🌫</span> 霧</td><td>17-27°C</td><td>0%</td></tr><tr><td>01-01</td><td><span class="wx">⛅</span> 多雲</td><td>16-23°C</td><td>0%</td></tr><tr><td>01-02</td><td><span class="wx">☁</span> 陰</td><td>16-20°C</td><td>2%</td></tr><tr><td>01-03</td><td><span class="wx">☁</span> 陰</td><td>14-22°C</td><td>0%</td></tr><tr><td>01-04</td><td><span class="wx">☁</span> 陰</td><td>14-24°C</td><td>6%</td></tr><tr><td>01-05</td><td><span class="wx">🌦</span> 毛毛雨</td><td>18-25°C</td><td>21%</td></tr><tr><td>01-06</td><td><span class="wx">☁</span> 陰</td><td>14-23°C</td><td>21%</td></tr></table></div>
+<div id="status">資料時間 2026-12-31 18:40</div></div>
+<div class="box"><svg class="sticker" style="right:10px;top:0" width="48" height="56" viewBox="0 0 60 70"><ellipse cx="20" cy="16" rx="7" ry="16" fill="#fff" stroke="#d8b7cc"/><ellipse cx="40" cy="16" rx="7" ry="16" fill="#fff" stroke="#d8b7cc"/><ellipse cx="20" cy="18" rx="3" ry="10" fill="#ffb7d5"/><ellipse cx="40" cy="18" rx="3" ry="10" fill="#ffb7d5"/><circle cx="30" cy="46" r="20" fill="#fff" stroke="#d8b7cc"/><circle cx="23" cy="44" r="3" fill="#4a3f55"/><circle cx="37" cy="44" r="3" fill="#4a3f55"/><polygon points="27,50 33,50 30,54" fill="#ff7bab"/><circle cx="15" cy="52" r="4" fill="#ffd9ea"/><circle cx="45" cy="52" r="4" fill="#ffd9ea"/></svg><h2>☀ 未來一週</h2><table><tr><td>12-31</td><td><span class="wx">🌫</span> 霧</td><td>17-27°C</td><td>0%</td></tr><tr><td>01-01</td><td><span class="wx">⛅</span> 多雲</td><td>16-23°C</td><td>0%</td></tr><tr><td>01-02</td><td><span class="wx">☁</span> 陰</td><td>16-20°C</td><td>2%</td></tr><tr><td>01-03</td><td><span class="wx">☁</span> 陰</td><td>14-22°C</td><td>0%</td></tr><tr><td>01-04</td><td><span class="wx">☁</span> 陰</td><td>14-24°C</td><td>6%</td></tr><tr><td>01-05</td><td><span class="wx">🌦</span> 毛毛雨</td><td>18-25°C</td><td>21%</td></tr><tr><td>01-06</td><td><span class="wx">☁</span> 陰</td><td>14-23°C</td><td>21%</td></tr></table></div>
 </div>
 <div class="colR">
-<div class="box" id="newsBox"><h2>中央社頭條 <button class="fontBtn" id="fontDown">A-</button><button class="fontBtn" id="fontUp">A+</button></h2><ul id="newsList"><li><a href="https://www.cna.com.tw/news/aipl/202612310175.aspx">吳克群、明道出席中國文聯　文化部發函要求限期說明</a> <span class="nt">31 Dec 2026 15:19</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310173.aspx">MyData資安事件　國民黨團擬修法提高賠償上限</a> <span class="nt">31 Dec 2026 15:16</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310163.aspx">川普簽署豪豬法案　行政院：與民主友盟確保區域和平</a> <span class="nt">31 Dec 2026 14:52</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310161.aspx">資安威脅不斷　數發部：將體檢掃描數百政府機關</a> <span class="nt">31 Dec 2026 14:45</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310160.aspx">MyData事件波及45.8萬戶　數發部：寄紙本通知當事人</a> <span class="nt">31 Dec 2026 14:39</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310158.aspx">0至18歲成長津貼　1/4起依父母身分證尾數分流登記</a> <span class="nt">31 Dec 2026 14:31</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310157.aspx">陳亭妃首度出席行政院會　提四大議題爭取支持</a> <span class="nt">31 Dec 2026 14:28</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310134.aspx">改善內科交通　蔣萬安爭取試辦汐五高架限時開放路肩</a> <span class="nt">31 Dec 2026 13:46</span></li></ul></div>
-<div class="box" id="todoBox"><h2>今日待辦 <button class="fontBtn" id="toggleAdd">＋ 新增</button></h2>
+<div class="box" id="newsBox"><svg class="sticker" style="right:8px;top:2px" width="50" height="52" viewBox="0 0 60 60"><path d="M30 8 Q26 0 20 2 M30 8 Q30 0 36 1" stroke="#ffb703" fill="none" stroke-width="3"/><circle cx="30" cy="34" r="22" fill="#ffe066"/><circle cx="22" cy="32" r="3" fill="#4a3f55"/><circle cx="38" cy="32" r="3" fill="#4a3f55"/><polygon points="24,38 36,38 30,46" fill="#ff9f1c"/><circle cx="14" cy="40" r="4" fill="#ffb7d5"/><circle cx="46" cy="40" r="4" fill="#ffb7d5"/></svg><h2>✿ 中央社頭條 <button class="fontBtn" id="fontDown">A-</button><button class="fontBtn" id="fontUp">A+</button></h2><ul id="newsList"><li><a href="https://www.cna.com.tw/news/aipl/202612310246.aspx">林宜瑾宣布辭立委：好好面對官司並尊重最終判決</a> <span class="nt">31 Dec 2026 17:33</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310223.aspx">國防部：兩蔣安葬依國葬法辦理　將配合內政部研議</a> <span class="nt">31 Dec 2026 17:06</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310218.aspx">MyData資安事件　民眾黨團要林宜敬知所進退</a> <span class="nt">31 Dec 2026 16:58</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310216.aspx">台中第7選區立委補選　國民黨中市黨部決議不推人選</a> <span class="nt">31 Dec 2026 16:51</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310202.aspx">明起禁廚餘養豬　中央將挹注14.66億補助去化措施</a> <span class="nt">31 Dec 2026 16:14</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310200.aspx">吳宗憲參選國民黨團書記長　拋「回應民聲、注重民生」</a> <span class="nt">31 Dec 2026 16:12</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310184.aspx">公務員育兒每日減工時不扣薪　116年元旦上路</a> <span class="nt">31 Dec 2026 15:41</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310181.aspx">民進黨：今年總預算拖351天　籲藍白新年勿重蹈覆轍</a> <span class="nt">31 Dec 2026 15:36</span></li></ul></div>
+<div class="box" id="todoBox"><svg class="sticker" style="right:8px;top:2px" width="52" height="52" viewBox="0 0 60 60"><circle cx="14" cy="14" r="10" fill="#d9a066"/><circle cx="46" cy="14" r="10" fill="#d9a066"/><circle cx="14" cy="14" r="5" fill="#f3d3ae"/><circle cx="46" cy="14" r="5" fill="#f3d3ae"/><circle cx="30" cy="34" r="22" fill="#e8b57e"/><ellipse cx="30" cy="42" rx="10" ry="7" fill="#f7e3c8"/><circle cx="22" cy="32" r="3" fill="#4a3f55"/><circle cx="38" cy="32" r="3" fill="#4a3f55"/><ellipse cx="30" cy="39" rx="4" ry="3" fill="#7a4a21"/></svg><h2>★ 今日待辦 <button class="fontBtn" id="toggleAdd">＋ 新增</button></h2>
 <div id="todos"></div></div>
 </div>
 </div>
 
 <div class="page">
 <div class="bigTitle">中央社頭條 <button class="fontBtn" id="fontDown2">A-</button><button class="fontBtn" id="fontUp2">A+</button></div>
-<ul id="newsListBig"><li><a href="https://www.cna.com.tw/news/aipl/202612310175.aspx">吳克群、明道出席中國文聯　文化部發函要求限期說明</a> <span class="nt">31 Dec 2026 15:19</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310173.aspx">MyData資安事件　國民黨團擬修法提高賠償上限</a> <span class="nt">31 Dec 2026 15:16</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310163.aspx">川普簽署豪豬法案　行政院：與民主友盟確保區域和平</a> <span class="nt">31 Dec 2026 14:52</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310161.aspx">資安威脅不斷　數發部：將體檢掃描數百政府機關</a> <span class="nt">31 Dec 2026 14:45</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310160.aspx">MyData事件波及45.8萬戶　數發部：寄紙本通知當事人</a> <span class="nt">31 Dec 2026 14:39</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310158.aspx">0至18歲成長津貼　1/4起依父母身分證尾數分流登記</a> <span class="nt">31 Dec 2026 14:31</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310157.aspx">陳亭妃首度出席行政院會　提四大議題爭取支持</a> <span class="nt">31 Dec 2026 14:28</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310134.aspx">改善內科交通　蔣萬安爭取試辦汐五高架限時開放路肩</a> <span class="nt">31 Dec 2026 13:46</span></li></ul>
+<ul id="newsListBig"><li><a href="https://www.cna.com.tw/news/aipl/202612310246.aspx">林宜瑾宣布辭立委：好好面對官司並尊重最終判決</a> <span class="nt">31 Dec 2026 17:33</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310223.aspx">國防部：兩蔣安葬依國葬法辦理　將配合內政部研議</a> <span class="nt">31 Dec 2026 17:06</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310218.aspx">MyData資安事件　民眾黨團要林宜敬知所進退</a> <span class="nt">31 Dec 2026 16:58</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310216.aspx">台中第7選區立委補選　國民黨中市黨部決議不推人選</a> <span class="nt">31 Dec 2026 16:51</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310202.aspx">明起禁廚餘養豬　中央將挹注14.66億補助去化措施</a> <span class="nt">31 Dec 2026 16:14</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310200.aspx">吳宗憲參選國民黨團書記長　拋「回應民聲、注重民生」</a> <span class="nt">31 Dec 2026 16:12</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310184.aspx">公務員育兒每日減工時不扣薪　116年元旦上路</a> <span class="nt">31 Dec 2026 15:41</span></li><li><a href="https://www.cna.com.tw/news/aipl/202612310181.aspx">民進黨：今年總預算拖351天　籲藍白新年勿重蹈覆轍</a> <span class="nt">31 Dec 2026 15:36</span></li></ul>
 </div>
 
 <div class="page">
@@ -188,7 +223,7 @@ function goPage(i){if(i<0)i=0;if(i>2)i=2;pageIdx=i;var p=document.getElementById
 p.style.webkitTransform="translateX("+(-pageW()*i)+"px)";p.style.transform="translateX("+(-pageW()*i)+"px)";
 var dots=["<b>●</b> ○ ○","○ <b>●</b> ○","○ ○ <b>●</b>"];document.getElementById("dots").innerHTML=dots[i];}
 window.addEventListener("resize",function(){goPage(pageIdx);if(typeof renderTodos==="function")renderTodos();},false);
-window.addEventListener("orientationchange",function(){setTimeout(function(){goPage(pageIdx);},300);},false);
+window.addEventListener("orientationchange",function(){setTimeout(function(){goPage(pageIdx);fitAdvice();},300);},false);
 var touchX=null;
 document.addEventListener("touchstart",function(e){touchX=e.touches[0].clientX;},false);
 document.addEventListener("touchend",function(e){if(touchX===null)return;var dx=e.changedTouches[0].clientX-touchX;touchX=null;
@@ -286,13 +321,20 @@ document.getElementById("fontUp").onclick=newsUp;document.getElementById("fontUp
 document.getElementById("fontDown").onclick=newsDown;document.getElementById("fontDown2").onclick=newsDown;
 applyNewsSize();
 var adviceSize=parseInt(localStorage.getItem("ipad2-advice-size")||"23",10);
-function applyAdviceSize(){if(adviceSize<16)adviceSize=16;if(adviceSize>36)adviceSize=36;
+function applyAdviceSize(){if(adviceSize<16)adviceSize=16;if(adviceSize>26)adviceSize=26;
 var els=document.getElementsByClassName("advice");var i;
 for(i=0;i<els.length;i++)els[i].style.fontSize=adviceSize+"px";
 try{localStorage.setItem("ipad2-advice-size",adviceSize);}catch(e){}}
-document.getElementById("adviceUp").onclick=function(){adviceSize+=2;applyAdviceSize();};
+
+function fitAdvice(){var col=document.getElementsByClassName("colL")[0];if(!col)return;
+var pageH=window.innerHeight-84;var guard=0;
+while(col.offsetHeight>pageH&&adviceSize>15&&guard<8){adviceSize-=1;guard++;
+var els=document.getElementsByClassName("advice");var i;
+for(i=0;i<els.length;i++)els[i].style.fontSize=adviceSize+"px";}
+try{localStorage.setItem("ipad2-advice-size",adviceSize);}catch(e){}}
+document.getElementById("adviceUp").onclick=function(){adviceSize+=2;applyAdviceSize();fitAdvice();};
 document.getElementById("adviceDown").onclick=function(){adviceSize-=2;applyAdviceSize();};
-applyAdviceSize();
+applyAdviceSize();fitAdvice();
 function beep(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ctx=new AC();var o=ctx.createOscillator();var g=ctx.createGain();o.frequency.value=880;g.gain.value=0.2;o.connect(g);g.connect(ctx.destination);o.start();setTimeout(function(){o.stop();ctx.close();},1200);}catch(e){}}
 function checkAlarms(){var a=loadTodos();var now=new Date();var changed=false;var i;
 for(i=0;i<a.length;i++){if(a[i].when&&!a[i].done&&!a[i].alarmed){var t=new Date(a[i].when.replace(" ","T"));
